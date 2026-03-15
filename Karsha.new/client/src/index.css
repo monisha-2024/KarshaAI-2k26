@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --forest-primary: 45, 106, 79;
+    --forest-secondary: 64, 145, 108;
+    --forest-accent: 183, 228, 199;
+    --forest-dark: 8, 28, 21;
+    --nature-light: 247, 253, 250;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: #f7fdfa;
+    /* Light fresh base */
+    color: #000000;
+    /* Pure black for maximum contrast */
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.25);
+    /* More transparent */
+    backdrop-filter: blur(12px) saturate(180%);
+    /* Sharper but vibrant */
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+
+  .nature-card {
+    @apply glass rounded-[2.5rem] shadow-2xl border border-white/30 hover:border-emerald-500/30 transition-all duration-700 hover:-translate-y-2 hover:shadow-emerald-900/10;
+  }
+
+  .video-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -100;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    filter: brightness(1.1) contrast(1.1) saturate(1.2);
+    /* Vibrant, clear look */
+    pointer-events: none;
+    opacity: 1;
+    /* Fully visible for clarity */
+  }
+
+  .static-plant-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -101;
+    filter: brightness(1.1) saturate(1.2) contrast(1.1);
+    pointer-events: none;
+  }
+
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    /* Dramatically reduced "whitish" effect - only soft gradients at edges */
+    background: linear-gradient(to bottom,
+        rgba(247, 253, 250, 0.05) 0%,
+        rgba(247, 253, 250, 0.15) 50%,
+        rgba(247, 253, 250, 0.4) 100%);
+    z-index: -90;
+    pointer-events: none;
+  }
+
+  /* Custom Scrollbar - Fresher Green */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(247, 253, 250, 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(64, 145, 108, 0.3);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(64, 145, 108, 0.6);
+  }
+}
