@@ -70,6 +70,7 @@ const PlantDiagnosis = ({ language }) => {
         formData.append('image', selectedImage);
         formData.append('type', 'diagnosis');
         formData.append('language', language); // Send language to backend
+        formData.append('userApiKey', localStorage.getItem('gemini_api_key') || '');
 
         try {
             const response = await axios.post('/api/diagnose', formData, {
@@ -78,7 +79,7 @@ const PlantDiagnosis = ({ language }) => {
             setDiagnosis(response.data.diagnosis);
         } catch (err) {
             console.error(err);
-            setError(t.error);
+            setError(err.response?.data?.error || err.message || t.error);
         } finally {
             setLoading(false);
         }

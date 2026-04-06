@@ -22,8 +22,8 @@ router.get('/health', (req, res) => res.json({ status: 'ok', server: 'Karsha AI'
 // Chatbot route
 router.post('/chat', async (req, res) => {
     try {
-        const { message, language, history, userApiKey } = req.body;
-        const response = await getChatResponse(message, history, language, userApiKey);
+        const { message, language, history } = req.body;
+        const response = await getChatResponse(message, history, language);
         res.json({ response });
     } catch (error) {
         console.error('Chat error:', error);
@@ -37,8 +37,8 @@ router.post('/upload', memoryUpload.single('report'), async (req, res) => {
         if (!req.file) {
             return res.status(400).json({ error: 'No file uploaded' });
         }
-        const { language, userApiKey } = req.body;
-        const analysis = await analyzeSoilReport(req.file.buffer, req.file.mimetype, language, userApiKey);
+        const { language } = req.body;
+        const analysis = await analyzeSoilReport(req.file.buffer, req.file.mimetype, language);
         res.json({ message: 'Analysis complete', analysis });
     } catch (error) {
         console.error('Soil analysis error:', error);
@@ -52,12 +52,13 @@ router.post('/diagnose', memoryUpload.single('image'), async (req, res) => {
         if (!req.file) {
             return res.status(400).json({ error: 'No image uploaded' });
         }
-        const { message, language, userApiKey } = req.body;
-        const diagnosis = await getVisionResponse(req.file.buffer, req.file.mimetype, message, language, userApiKey);
+        const { message, language } = req.body;
+
+        const diagnosis = await getVisionResponse(req.file.buffer, req.file.mimetype, message, language);
         res.json({ diagnosis });
     } catch (error) {
         console.error('Diagnosis error:', error);
-        res.status(500).json({ error: 'Failed to analyze image' });
+        res.status(500).json({ error: (error && error.message) ? error.message : String(error) });
     }
 });
 

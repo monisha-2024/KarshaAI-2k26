@@ -1,7 +1,7 @@
 // Custom Gemini client using native fetch to bypass SDK issues
-async function getChatResponse(message, history = [], language = 'en', userApiKey = null) {
+async function getChatResponse(message, history = [], language = 'en') {
     try {
-        const apiKey = userApiKey || process.env.GEMINI_API_KEY;
+        const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey) {
             throw new Error("GEMINI_API_KEY is not defined");
         }
@@ -30,7 +30,7 @@ async function getChatResponse(message, history = [], language = 'en', userApiKe
         Respond in ${langName}. Use markdown for formatting. 
         IMPORTANT: Whenever you recommend a product (fertilizer, pesticide, seed) or a farming action, you MUST provide a detailed "Process / Implementation Steps" section explaining exactly HOW to use it or perform the action step-by-step.`;
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-001:generateContent?key=${apiKey}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
 
         const response = await fetch(url, {
             method: 'POST',
@@ -61,9 +61,9 @@ async function getChatResponse(message, history = [], language = 'en', userApiKe
     }
 }
 
-async function getVisionResponse(imageBuffer, mimeType, userPrompt = "", language = 'en', userApiKey = null) {
+async function getVisionResponse(imageBuffer, mimeType, userPrompt = "", language = 'en') {
     try {
-        const apiKey = userApiKey || process.env.GEMINI_API_KEY;
+        const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey) {
             throw new Error("GEMINI_API_KEY is not defined");
         }
@@ -79,7 +79,7 @@ async function getVisionResponse(imageBuffer, mimeType, userPrompt = "", languag
         5. Prevention: Tips for future health.
         User Question: ${userPrompt || "Analyze this crop health."}`;
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-001:generateContent?key=${apiKey}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
 
         const response = await fetch(url, {
             method: 'POST',
@@ -114,15 +114,15 @@ async function getVisionResponse(imageBuffer, mimeType, userPrompt = "", languag
         // Log deep details if available
         console.error("Full Trace:", error);
         if (error.message?.includes('API key') || error.message?.includes('API_KEY')) {
-            return "Vision link failed. Please check your API key in settings.";
+            throw new Error("Vision link failed. Please check your API key in Settings (Gear Icon).");
         }
         throw error;
     }
 }
 
-async function analyzeSoilReport(fileBuffer, mimeType, language = 'en', userApiKey = null) {
+async function analyzeSoilReport(fileBuffer, mimeType, language = 'en') {
     try {
-        const apiKey = userApiKey || process.env.GEMINI_API_KEY;
+        const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey) {
             throw new Error("GEMINI_API_KEY is not defined");
         }
@@ -146,7 +146,7 @@ async function analyzeSoilReport(fileBuffer, mimeType, language = 'en', userApiK
         
         Use markdown for formatting. If the image is not a soil report, politely inform the user.`;
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-001:generateContent?key=${apiKey}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
 
         const response = await fetch(url, {
             method: 'POST',
